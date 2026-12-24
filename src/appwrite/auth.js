@@ -1,5 +1,5 @@
-import { use } from 'react';
-import conf from '../conf.js'
+import conf from '../conf/conf.js'
+import { Account, Client, ID } from 'appwrite'
 
 export class AuthService {
     client = new Client();
@@ -9,11 +9,11 @@ export class AuthService {
         this.client
            .setEndpoint(conf.appwriteUrl)
            .setProject(conf.appwriteProjectId)
-        this.account= new this.account(this.client)
+        this.account= new Account(this.client)
     }
     async createAccount({email, password, name}){
         try {
-            const userAccount = await this.account.create(Id.Unique(), email, password, name)
+            const userAccount = await this.account.create(Id.unique(), email, password, name)
             if (userAccount) {
                 //call login function or method
                 return this.login({email, password})
