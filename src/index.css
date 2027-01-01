@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.post-content {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+  overflow-wrap: anywhere;
+}
+
+.post-content img,
+.post-content video,
+.post-content iframe {
+  max-width: 100%;
+}

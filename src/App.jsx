@@ -9,7 +9,14 @@ import './App.css'
 
 function App() {
   const [loading, setLoading] = useState(true)
+  const [theme, setTheme] = useState(() => (
+    localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+  ))
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   useEffect(() => {
     authService.getCurrentUser()
@@ -24,11 +31,11 @@ function App() {
   }, [dispatch])
 
   return !loading ? (
-    <div className='min-h-screen flex flex-wrap content-between bg-gray-400'>
-      <div className='w-full block'>
-        <Header />
-        <main>
-         todo : {/* TODO: <Outlet /> */}
+    <div className={`min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100 ${theme === 'dark' ? 'dark' : ''}`}>
+      <div className='flex min-h-screen w-full flex-col'>
+        <Header theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+        <main className='flex-1'>
+          <Outlet />
         </main>
         <Footer />
       </div>

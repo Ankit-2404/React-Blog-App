@@ -13,10 +13,7 @@ const authSlice = createSlice({
             state.status = true
             state.userData = action.payload.userData
         },
-        logout: (status) => {
-            state.status = false
-            state.userData = null 
-        }
+        logout: () => ({ status: false, userData: null })
     }
 })
 export const {login, logout} = authSlice.actions

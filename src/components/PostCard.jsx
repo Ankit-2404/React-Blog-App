@@ -4,15 +4,15 @@ import {Link} from 'react-router-dom'
 
 function PostCard({$id, title, featuredImage}) {
   return (
-     <Link to={`/post/${$id}`}>
-        <div className='w-full bg-gray-100 rounded-xl p-4'>
-            <div className='w-full justify-center mb-4'>
-                <img src={appwriteService.getFilePreview(featuredImage)} alt={title}
-                className='rounded-xl' />
+     <Link to={`/post/${$id}`} className="group block h-full rounded-xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+        <div className='flex h-full w-full flex-col rounded-xl bg-gray-100 p-4 shadow-sm transition-shadow duration-200 group-hover:shadow-lg dark:bg-slate-800'>
+            <div className='mb-4 aspect-square w-full overflow-hidden rounded-xl'>
+                <img src={appwriteService.getFileView(featuredImage)} alt={title}
+                className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-105' />
 
             </div>
             <h2
-            className='text-xl font-bold'
+            className='line-clamp-2 min-h-14 text-xl font-bold'
             >{title}</h2>
         </div>
     </Link>

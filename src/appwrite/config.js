@@ -1,5 +1,5 @@
-import conf from "../conf.js";
-import { Client, ID, Databases, Storage, Query } from "appwrite"
+import conf from "../conf/conf.js";
+import { Client, ID, Databases, Storage, Query, Permission, Role } from "appwrite"
 
 // creating the class because Instead of writing Appwrite connection code repeatedly in different components, you create one central class.
 export class Service {
@@ -21,7 +21,14 @@ export class Service {
                 conf.appwriteDatabaseId,
                 conf.appwriteCollectionId,
                 slug,
-                { title, content, featuredImage, status, userId }
+                { title, content, featuredImage, status, userId },
+                [
+                    Permission.read(Role.any()),
+                    Permission.update(Role.user(userId)),
+                    Permission.delete(Role.user(userId)),
+                    Permission.update(Role.label("admin")),
+                    Permission.delete(Role.label("admin"))
+                ]
             )
         } catch (error) {
             console.log("Appwrite Service :: createPost :: error", error)
@@ -81,13 +88,20 @@ export class Service {
         }
     }
 
-    async uploadFile(file) {
+    async uploadFile(file, userId) {
         try {
-            return await this.bucket.createFile(
-                conf.appwriteBucketId,
-                ID.unique(),
-                file
-            )
+            return await this.bucket.createFile({
+                bucketId: conf.appwriteBucketId,
+                fileId: ID.unique(),
+                file,
+                permissions: [
+                    Permission.read(Role.any()),
+                    Permission.update(Role.user(userId)),
+                    Permission.delete(Role.user(userId)),
+                    Permission.update(Role.label("admin")),
+                    Permission.delete(Role.label("admin"))
+                ]
+            })
         } catch (error) {
             console.log("Appwrite service :: uploadFile :: error", error)
             return false
@@ -106,10 +120,10 @@ export class Service {
             return false
         }
     }
-    getFilePreview(fileId){
-        return this.bucket.getFilePreview(
+    getFileView(fileId){
+        return this.bucket.getFileView(
             conf.appwriteBucketId,
-            fileId 
+            fileId
         )
     }
 
