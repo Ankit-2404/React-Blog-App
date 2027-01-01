@@ -30,14 +30,14 @@ function Login() {
     <div
     className='flex items-center justify-center w-full'
     >
-        <div className={`mx-auto w-full max-w-lg rounded-xl border border-black/10 bg-gray-100 p-10 dark:border-slate-700 dark:bg-slate-800`}>
+        <div className={`mx-auto w-full max-w-lg rounded-xl border border-black/10 bg-gray-100 p-10 dark:border-white/10 dark:bg-[#181818]`}>
         <div className="mb-2 flex justify-center">
                     <span className="inline-block w-full max-w-[180px]">
                         <Logo width="100%" />
                     </span>
         </div>
         <h2 className="text-center text-2xl font-bold leading-tight">Sign in to your account</h2>
-        <p className="mt-2 text-center text-base text-black/60 dark:text-slate-300">
+        <p className="mt-2 text-center text-base text-black/60 dark:text-[#B3B3B3]">
                     Don&apos;t have any account?&nbsp;
                     <Link
                         to="/signup"

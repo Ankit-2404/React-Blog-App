@@ -1,70 +1,97 @@
-import React, {useEffect, useState} from 'react'
-import appwriteService from "../appwrite/config";
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Query } from 'appwrite'
 import { useSelector } from 'react-redux'
-import {Button, Container, PostCard} from '../components'
+import appwriteService from '../appwrite/config'
+import CTASection from '../components/home/CTASection'
+import FeaturedStories from '../components/home/FeaturedStories'
+import HeroSection from '../components/home/HeroSection'
+import LatestStories from '../components/home/LatestStories'
+import TopicSection from '../components/home/TopicSection'
+
+const PAGE_SIZE = 9
 
 function Home() {
-    const [posts, setPosts] = useState([])
-    const [loading, setLoading] = useState(true)
-    const authStatus = useSelector((state) => state.auth.status)
+  const [posts, setPosts] = useState([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [moreError, setMoreError] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
+  const authStatus = useSelector((state) => state.auth.status)
+  const writeHref = authStatus ? '/add-post' : '/login'
 
-    useEffect(() => {
-        appwriteService.getPosts().then((posts) => {
-            if (posts) {
-                setPosts(posts.documents)
-            }
-        }).finally(() => setLoading(false))
-    }, [])
+  useEffect(() => {
+    let cancelled = false
 
-    if (loading) {
-        return (
-            <div className="w-full py-8 mt-4 text-center">
-                <Container>
-                    <p className="text-lg">Loading posts...</p>
-                </Container>
-            </div>
-        )
+    appwriteService.getPosts([
+      Query.equal('status', 'active'),
+      Query.orderDesc('$createdAt'),
+      Query.limit(PAGE_SIZE),
+    ]).then((result) => {
+      if (cancelled) return
+
+      if (result) {
+        setPosts(result.documents)
+        setTotal(result.total)
+      } else {
+        setPosts([])
+        setTotal(0)
+        setError(true)
+      }
+    }).finally(() => {
+      if (!cancelled) setLoading(false)
+    })
+
+    return () => {
+      cancelled = true
     }
+  }, [retryCount])
 
-    if (posts.length === 0) {
-        return (
-            <div className="w-full py-8 mt-4 text-center">
-                <Container>
-                    <div className="flex flex-wrap">
-                        <div className="p-2 w-full">
-                            <h1 className="text-2xl font-bold">
-                                {authStatus ? "No posts yet" : "No posts to read yet"}
-                            </h1>
-                            <p className="mt-2 text-gray-600 dark:text-slate-300">
-                                {authStatus
-                                    ? "Be the first to share a blog with the community."
-                                    : "Sign in to create and share the first blog."}
-                            </p>
-                            <Link to={authStatus ? "/add-post" : "/login"} className="mt-4 inline-block">
-                                <Button type="button">
-                                    {authStatus ? "Create your first post" : "Sign in"}
-                                </Button>
-                            </Link>
-                        </div>
-                    </div>
-                </Container>
-            </div>
-        )
+  const loadMore = async () => {
+    if (loadingMore) return
+
+    setLoadingMore(true)
+    setMoreError(false)
+    const result = await appwriteService.getPosts([
+      Query.equal('status', 'active'),
+      Query.orderDesc('$createdAt'),
+      Query.limit(PAGE_SIZE),
+      Query.offset(posts.length),
+    ])
+
+    if (result) {
+      setPosts((currentPosts) => [...currentPosts, ...result.documents])
+      setTotal(result.total)
+    } else {
+      setMoreError(true)
     }
-    return (
-        <div className='w-full py-8'>
-            <Container>
-                <div className='flex flex-wrap'>
-                    {posts.map((post) => (
-                        <div key={post.$id} className='p-2 w-1/4'>
-                            <PostCard {...post} />
-                        </div>
-                    ))}
-                </div>
-            </Container>
-        </div>
-    )
+    setLoadingMore(false)
+  }
+
+  return (
+    <div className="overflow-hidden bg-[#F8F5F1] text-slate-900 dark:bg-[#090909] dark:text-[#F4F1F5]">
+      <HeroSection writeHref={writeHref} />
+      <TopicSection />
+      <FeaturedStories posts={posts.slice(0, 3)} loading={loading} error={error} writeHref={writeHref} />
+      <LatestStories
+        posts={posts}
+        loading={loading}
+        error={error}
+        hasMore={posts.length < total}
+        loadingMore={loadingMore}
+        moreError={moreError}
+        onLoadMore={loadMore}
+        onRetry={() => {
+          setLoading(true)
+          setError(false)
+          setRetryCount((count) => count + 1)
+        }}
+        writeHref={writeHref}
+      />
+      <CTASection writeHref={writeHref} />
+    </div>
+  )
 }
 
 export default Home

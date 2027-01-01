@@ -1,142 +1,64 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import Logo from '../Logo'
 
+const currentYear = new Date().getFullYear()
+
 function Footer() {
+  const authStatus = useSelector((state) => state.auth.status)
+
   return (
-    <section className="relative overflow-hidden border-t border-slate-200 bg-slate-100 py-10 dark:border-slate-700 dark:bg-slate-900">
-            <div className="relative z-10 mx-auto max-w-7xl px-4">
-                <div className="-m-6 flex flex-wrap">
-                    <div className="w-full p-6 md:w-1/2 lg:w-5/12">
-                        <div className="flex h-full flex-col justify-between">
-                            <div className="mb-4 inline-flex items-center">
-                                <Logo width="180px" />
-                            </div>
-                            <div>
-                                <p className="text-sm text-gray-600 dark:text-slate-400">
-                                    &copy; 2027 Velvet Ink. All rights reserved.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500 dark:text-slate-400">
-                                Company
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Features
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Pricing
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Affiliate Program
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Press Kit
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500 dark:text-slate-400">
-                                Support
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Account
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Help
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Customer Support
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-3/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500 dark:text-slate-400">
-                                Legals
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Terms &amp; Conditions
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Privacy Policy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700 dark:text-slate-200 dark:hover:text-white"
-                                        to="/"
-                                    >
-                                        Licensing
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <footer className="border-t border-slate-200 bg-[#F1EDE8] dark:border-white/10 dark:bg-[#111111]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+        <div>
+          <Link to="/" aria-label="Inkspire home" className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#792449] dark:focus-visible:ring-[#E8C58A]">
+            <Logo width="180px" />
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-slate-600 dark:text-[#B3B3B3]">
+            A welcoming space to discover thoughtful ideas and share stories of your own.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-[#B3B3B3]">Company</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/">Home</Link></li>
+            <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/#latest">Latest stories</Link></li>
+            {authStatus && <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/all-posts">All posts</Link></li>}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-[#B3B3B3]">Support</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {authStatus ? (
+              <>
+                <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/all-posts">Manage your posts</Link></li>
+                <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/add-post">Write a story</Link></li>
+              </>
+            ) : (
+              <>
+                <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/login">Account access</Link></li>
+                <li><Link className="text-slate-700 transition-colors hover:text-[#792449] dark:text-[#E0E0E0] dark:hover:text-[#E8C58A]" to="/signup">Create account</Link></li>
+              </>
+            )}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-[#B3B3B3]">Legal</h2>
+          <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-[#B3B3B3]">
+            Legal pages are not available yet.
+          </p>
+        </div>
+      </div>
+      <div className="border-t border-slate-200/80 dark:border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-500 dark:text-[#B3B3B3] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p>&copy; {currentYear} Inkspire. All rights reserved.</p>
+          <p>Stories worth reading. Ideas worth sharing.</p>
+        </div>
+      </div>
+    </footer>
   )
 }
 

@@ -37,7 +37,7 @@ export default function Post() {
     return post ? (
         <div className="py-8">
             <Container>
-                <div className="relative mb-6 flex h-[32vh] min-h-48 max-h-96 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-900 sm:h-[38vh]">
+                <div className="relative mb-6 flex h-[32vh] min-h-48 max-h-96 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-2 dark:border-white/10 dark:bg-[#111111] sm:h-[38vh]">
                     <img
                         src={appwriteService.getFileView(post.featuredImage)}
                         alt={post.title}

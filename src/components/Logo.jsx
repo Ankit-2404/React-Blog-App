@@ -22,7 +22,7 @@ function Logo({width = '180px'}) {
         <circle cx="17.3" cy="13.1" r="1" fill="#5A1838" />
       </svg>
       <span className="font-serif text-[1.35rem] font-semibold tracking-tight text-slate-900 dark:text-white">
-        Velvet <span className="text-[#7A294A] dark:text-[#E3BC7A]">Ink</span>
+        Ink<span className="text-[#7A294A] dark:text-[#E3BC7A]">spire</span>
       </span>
     </div>
   )

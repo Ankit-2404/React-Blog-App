@@ -18,7 +18,7 @@ const Input = React.forwardRef(function Input({
             }
              <input
             type={type}
-            className={`w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-black outline-none duration-200 focus:bg-gray-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:bg-slate-900 ${className}`}
+            className={`w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-black outline-none duration-200 focus:bg-gray-50 dark:border-[#3A3A3A] dark:bg-[#111111] dark:text-[#F5F5F5] dark:focus:bg-[#111111] ${className}`}
             ref={ref}
             {...props}
             id={id}
